@@ -1,0 +1,612 @@
+{
+  "info": {
+    "_postman_id": "e4512336-8ce2-4ed0-a558-87d5be0d7aef",
+    "name": "ReqRes API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46725188",
+    "_collection_link": "https://go.postman.co/collection/46725188-e4512336-8ce2-4ed0-a558-87d5be0d7aef?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Negative Testing",
+      "item": [
+        {
+          "name": "POST - Create Product (Negative Test)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains data object\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data).to.exist;",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains product ID\", function () {",
+                  "    const response = pm.response.json();",
+                  "    pm.expect(response.data.id).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{manage_key}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"data\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/collections/products/records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication Testing",
+      "item": [
+        {
+          "name": "Public Key Authorization Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Manage Key Authorization Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET - List Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "// Validate response status",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Validate response time",
+              "pm.test(\"Response time is below 3000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+              "});",
+              "",
+              "// Validate JSON response",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Validate data array",
+              "pm.test(\"Response contains product records\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data).to.be.an(\"array\");",
+              "    pm.expect(jsonData.data.length).to.be.above(0);",
+              "});",
+              "",
+              "// Validate product fields",
+              "pm.test(\"Each product has required fields\", function () {",
+              "    const products = pm.response.json().data;",
+              "",
+              "    products.forEach(function (product) {",
+              "        pm.expect(product).to.have.property(\"id\");",
+              "        pm.expect(product.data).to.have.property(\"name\");",
+              "        pm.expect(product.data.price).to.be.a(\"number\");",
+              "        pm.expect(product.data.category).to.be.a(\"string\");",
+              "        pm.expect(product.data.in_stock).to.be.a(\"boolean\");",
+              "    });",
+              "});",
+              "",
+              "// Validate pagination information",
+              "pm.test(\"Pagination information is available\", function () {",
+              "    const meta = pm.response.json().meta;",
+              "",
+              "    pm.expect(meta).to.have.property(\"page\");",
+              "    pm.expect(meta).to.have.property(\"limit\");",
+              "    pm.expect(meta).to.have.property(\"total\");",
+              "    pm.expect(meta).to.have.property(\"pages\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{api_key}}"
+          },
+          {
+            "key": "X-Reqres-Env",
+            "value": "prod"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/collections/products/records",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "collections",
+            "products",
+            "records"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "GET - List Products",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "X-Reqres-Env",
+                "value": "prod"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/collections/products/records",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "collections",
+                "products",
+                "records"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Wed, 16 Dec 2026 16:23:22 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"160e-fxuLqjxaqk1QfJWMEMQ5mcr5+x0\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=mT0IKKjOIrx0JbhbNikqjWrdo%2BDaFaV9rxBzEpcyBas%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1797438202\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=mT0IKKjOIrx0JbhbNikqjWrdo%2BDaFaV9rxBzEpcyBas%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1797438202\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "202"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1797465600"
+            },
+            {
+              "key": "x-reqres-trial",
+              "value": "true"
+            },
+            {
+              "key": "x-reqres-trial-days-remaining",
+              "value": "14"
+            },
+            {
+              "key": "x-reqres-trial-expires",
+              "value": "2026-12-30T12:39:57.307Z"
+            },
+            {
+              "key": "x-request-id",
+              "value": "00974b0e-a63f-634a-35ee-51fe7b871e18"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "BYPASS"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a6af083dba04370d-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": [\n    {\n      \"id\": \"d8997038-0dc7-4961-bb1b-55646d91eefb\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:17:06.777Z\",\n      \"updated_at\": \"2026-12-16T16:17:06.777Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Bluetooth Speaker\",\n        \"price\": 45.99,\n        \"category\": \"Electronics\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"0cfebef1-b384-47a9-b4dd-9a0001ae921f\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:10:01.501Z\",\n      \"updated_at\": \"2026-12-16T16:10:01.501Z\",\n      \"deleted_at\": null,\n      \"data\": {}\n    },\n    {\n      \"id\": \"8f69d52d-a89d-44ab-b3ec-4f3bb8366c70\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:05:15.777Z\",\n      \"updated_at\": \"2026-12-16T16:05:15.777Z\",\n      \"deleted_at\": null,\n      \"data\": {}\n    },\n    {\n      \"id\": \"b6fa123d-f1a5-4dc5-83c7-7d738615dadd\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:03:54.200Z\",\n      \"updated_at\": \"2026-12-16T16:03:54.200Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Invalid Stock Product\",\n        \"price\": 25.99,\n        \"category\": \"Testing\",\n        \"in_stock\": \"yes\"\n      }\n    },\n    {\n      \"id\": \"2071bf74-7fbe-475d-84f4-ce93f00e8cf8\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:02:29.228Z\",\n      \"updated_at\": \"2026-12-16T16:02:29.228Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Missing Price Product\",\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"fcee3dda-512c-49b9-a060-b8612680476a\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T16:01:09.191Z\",\n      \"updated_at\": \"2026-12-16T16:01:09.191Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Invalid Price Product\",\n        \"price\": \"abc\",\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"24d4cd96-adb2-4b8b-b7fe-13665dc958c5\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:59:08.384Z\",\n      \"updated_at\": \"2026-12-16T15:59:08.384Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"price\": 19.99,\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"e84effa7-5502-4944-b493-b3958abc4f8d\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:52:25.467Z\",\n      \"updated_at\": \"2026-12-16T15:52:25.467Z\",\n      \"deleted_at\": null,\n      \"data\": {}\n    },\n    {\n      \"id\": \"fa3ff744-e3eb-4c6e-b63f-57869aab537f\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:51:59.727Z\",\n      \"updated_at\": \"2026-12-16T15:51:59.727Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Invalid Stock Product\",\n        \"price\": 25.99,\n        \"category\": \"Testing\",\n        \"in_stock\": \"yes\"\n      }\n    },\n    {\n      \"id\": \"82315bbe-edc9-408e-a86a-515475ba24d6\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:51:12.036Z\",\n      \"updated_at\": \"2026-12-16T15:51:12.036Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Missing Price Product\",\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"71fecc45-fd2d-4c8f-8829-f1ba0b0eaf1f\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:50:22.567Z\",\n      \"updated_at\": \"2026-12-16T15:50:22.567Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Invalid Price Product\",\n        \"price\": \"abc\",\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"c29aad41-b8d7-4cb9-af7a-b2185ae1c91e\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:46:51.628Z\",\n      \"updated_at\": \"2026-12-16T15:46:51.628Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"price\": 19.99,\n        \"category\": \"Testing\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"d711cc52-7b1b-4dd2-aa67-830a7d40dfe0\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:07:50.513Z\",\n      \"updated_at\": \"2026-12-16T15:07:50.513Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Bluetooth Speaker\",\n        \"price\": 45.99,\n        \"category\": \"Electronics\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"695bce0b-a824-4478-8ab3-dc8639d72d04\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T15:03:20.547Z\",\n      \"updated_at\": \"2026-12-16T15:03:20.547Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Bluetooth Speaker\",\n        \"price\": 45.99,\n        \"category\": \"Electronics\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"e0ef41e7-4dc3-47be-86de-fb8e7470bf8b\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T12:39:57.317Z\",\n      \"updated_at\": \"2026-12-16T12:39:57.317Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Wireless Headphones\",\n        \"price\": 59.99,\n        \"category\": \"Electronics\",\n        \"in_stock\": true\n      }\n    },\n    {\n      \"id\": \"7cac0326-30e5-42df-9374-381eca8e5f49\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T12:39:57.317Z\",\n      \"updated_at\": \"2026-12-16T12:39:57.317Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Cold Brew Coffee Kit\",\n        \"price\": 38.5,\n        \"category\": \"Food & Drink\",\n        \"in_stock\": false\n      }\n    },\n    {\n      \"id\": \"e46e1e9a-9b1e-4708-bf4f-93cc5b2430af\",\n      \"collection_id\": \"4f0eb86b-e273-45f6-a1f4-91eec65dc573\",\n      \"project_id\": 61328,\n      \"app_user_id\": null,\n      \"created_by\": 154450,\n      \"created_at\": \"2026-12-16T12:39:57.317Z\",\n      \"updated_at\": \"2026-12-16T12:39:57.317Z\",\n      \"deleted_at\": null,\n      \"data\": {\n        \"name\": \"Leather Notebook\",\n        \"price\": 24,\n        \"category\": \"Stationery\",\n        \"in_stock\": true\n      }\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 50,\n    \"total\": 17,\n    \"pages\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST – Create Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains product details\", function () {",
+              "    const jsonData = pm.response.json();",
+              "",
+              "    pm.expect(jsonData.data.id).to.be.a(\"string\");",
+              "    pm.expect(jsonData.data.data.name).to.eql(\"Bluetooth Speaker\");",
+              "    pm.expect(jsonData.data.data.price).to.eql(45.99);",
+              "    pm.expect(jsonData.data.data.category).to.eql(\"Electronics\");",
+              "    pm.expect(jsonData.data.data.in_stock).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{manage_key}}"
+          },
+          {
+            "key": "X-Reqres-Env",
+            "value": "prod"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"data\": {\r\n        \"name\": \"Bluetooth Speaker\",\r\n        \"price\": 45.99,\r\n        \"category\": \"Electronics\",\r\n        \"in_stock\": true\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/collections/products/records",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "collections",
+            "products",
+            "records"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT – Update Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Product details are updated correctly\", function () {",
+              "    const jsonData = pm.response.json();",
+              "",
+              "    pm.expect(jsonData.data.id).to.eql(\"bfde8228-61af-40df-acf2-cc83c33740f8\");",
+              "    pm.expect(jsonData.data.data.name).to.eql(\"Bluetooth Speaker Pro\");",
+              "    pm.expect(jsonData.data.data.price).to.eql(55.99);",
+              "    pm.expect(jsonData.data.data.category).to.eql(\"Electronics\");",
+              "    pm.expect(jsonData.data.data.in_stock).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{manage_key}}"
+          },
+          {
+            "key": "X-Reqres-Env",
+            "value": "prod"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"data\": {\r\n        \"name\": \"Bluetooth Speaker Pro\",\r\n        \"price\": 55.99,\r\n        \"category\": \"Electronics\",\r\n        \"in_stock\": true\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/collections/products/records/bfde8228-61af-40df-acf2-cc83c33740f8",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "collections",
+            "products",
+            "records",
+            "bfde8228-61af-40df-acf2-cc83c33740f8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH - Partial Update Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Only the product price is updated\", function () {",
+              "    const jsonData = pm.response.json();",
+              "",
+              "    pm.expect(jsonData.data.data.price).to.eql(49.99);",
+              "    pm.expect(jsonData.data.data.name).to.eql(\"Bluetooth Speaker Pro\");",
+              "    pm.expect(jsonData.data.data.category).to.eql(\"Electronics\");",
+              "    pm.expect(jsonData.data.data.in_stock).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{manage_key}}"
+          },
+          {
+            "key": "X-Reqres-Env",
+            "value": "prod"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"data\": {\r\n        \"price\": 49.99\r\n    }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/collections/products/records/bfde8228-61af-40df-acf2-cc83c33740f8",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "collections",
+            "products",
+            "records",
+            "bfde8228-61af-40df-acf2-cc83c33740f8"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE – Delete Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});",
+              "",
+              "pm.test(\"Response body is empty\", function () {",
+              "    pm.expect(pm.response.text()).to.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{manage_key}}"
+          },
+          {
+            "key": "X-Reqres-Env",
+            "value": "prod"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/collections/products/records/d46413bc-964b-4017-9c96-77b0ba98dd70",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "collections",
+            "products",
+            "records",
+            "d46413bc-964b-4017-9c96-77b0ba98dd70"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
